@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telão — Nuvem de Palavras</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="painel-body">
+  <header class="cloud-header">
+    <div>
+      <h1 id="tituloPergunta" style="margin: 0;">Carregando nuvem...</h1>
+    </div>
+    <div class="row">
+      <span class="badge" id="contadorEnvios">0 respostas</span>
+      <button class="btn btn-secondary" onclick="document.documentElement.requestFullscreen?.()">Tela Cheia</button>
+      <button class="btn btn-secondary" id="btnQrTelao">Mostrar QR Code</button>
+    </div>
+  </header>
+
+  <main class="cloud-stage">
+    <svg id="cloudSvg" viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid meet"></svg>
+  </main>
+
+  <div class="tooltip" id="tooltip"></div>
+<div id="modalQrTelao" class="modal-overlay">
+    <div class="modal-box">
+      <h2>Participe agora!</h2>
+      <p class="muted" style="margin-bottom: 0;">Escaneie o QR Code para enviar sua palavra</p>
+      <img id="qrImgTelao" alt="QR Code">
+      <button type="button" id="btnFecharQrTelao" class="btn btn-secondary" style="width: 100%;">Voltar para a Nuvem</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import QRCode from 'https://esm.sh/qrcode@1.5.4';
+    const id = new URLSearchParams(window.location.search).get('id');
+    const modal = document.getElementById('modalQrTelao');
+    const base = window.location.origin + window.location.pathname.replace(/[^/]*$/, '');
+    const linkForm = `${base}form.html?id=${id}`;
+
+    document.getElementById('btnQrTelao').addEventListener('click', async () => {
+      document.getElementById('qrImgTelao').src = await QRCode.toDataURL(linkForm, { width: 320, margin: 2 });
+      modal.classList.add('ativo');
+    });
+    document.getElementById('btnFecharQrTelao').onclick = () => modal.classList.remove('ativo');
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('ativo'); };
+  </script>
+  <script type="module" src="js/painel.js"></script>
+</body>
+</html>

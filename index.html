@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuvem de Palavras — Administração</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Nuvem de Palavras — Novo Formulário</h1>
+      <p class="muted">Crie um formulário para gerar o link do público e o telão em tempo real.</p>
+      <div id="msgAdmin" class="msg"></div>
+
+      <form id="formCriar">
+        <label for="titulo">Título do evento / formulário</label>
+        <input type="text" id="titulo" maxlength="120" required placeholder="Ex: Workshop de Inovação">
+
+        <label for="descricao">Descrição (opcional)</label>
+        <textarea id="descricao" rows="2" maxlength="600" placeholder="Instruções breves para o público"></textarea>
+
+        <label>Perguntas (máx. 20)</label>
+        <div id="listaPerguntasInput">
+          <input type="text" class="input-pergunta" maxlength="240" required placeholder="Pergunta 1: Em uma palavra, o que espera hoje?">
+        </div>
+
+        <div class="row" style="margin-top: 8px;">
+          <button type="button" id="btnAddPergunta" class="btn btn-secondary">+ Adicionar pergunta</button>
+          <button type="submit" id="btnCriar" class="btn">Criar Formulário</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Formulários Criados</h2>
+      <div id="listaFormularios"><p class="muted">Carregando...</p></div>
+    </div>
+  </div>
+
+
+  <div id="modalQr" class="modal-overlay">
+    <div class="modal-box">
+      <h2 id="qrTitulo" style="margin-bottom: 4px;">QR Code do Formulário</h2>
+      <p class="muted" style="margin-bottom: 0;">Aponte a câmera para responder</p>
+      <img id="qrImg" alt="QR Code">
+      <div class="row" style="justify-content: center;">
+        <a id="btnBaixarQr" class="btn" download="qrcode-formulario.png">Baixar PNG</a>
+        <button type="button" id="btnFecharQr" class="btn btn-secondary">Fechar</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
